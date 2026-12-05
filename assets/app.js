@@ -75,7 +75,7 @@
     if(mobile){
       mobile.innerHTML=C.stages.map(s=>`<option value="${s.id}" ${project.currentStage===s.id?"selected":""}>${s.id}. ${esc(Paths.stageTitle(project,s.id,s.nav))}</option>`).join("");
     }
-    if($("projectHeaderName"))$("projectHeaderName").textContent=project.name?`${project.name} · Stage ${project.currentStage} of 18`:"Learn research by doing research";
+
   }
 
   function snapshot(){
@@ -337,7 +337,7 @@
         );
     const pathCard=s.id===4&&stageSectionIndex>=Math.max(0,stageSecs.length-1)?`<details class="stage-tool-drawer path-suggestion" ${project.pathway?.selected==="unsure"?"open":""}><summary>Choose your research path after your working question is clear</summary><p>The site will recommend a path from the question you have written. This only changes which research decisions are emphasized. Your earlier work stays saved if the path changes.</p><button class="secondary" data-open-pathway>Choose / confirm research path</button></details>`:"";
     $("stageView").innerHTML=`<article class="card stage-card">
-      <header class="stage-header"><div class="stage-meta"><span class="phase-pill">${esc(Flow.phaseLabel(s.phase))}</span><span class="stage-count">Stage ${s.id} of ${C.stages.length}</span></div><h2>${esc(Paths.stageTitle(project,s.id,s.title))}</h2><div class="purpose">${esc(s.purpose)}</div></header>
+      <header class="stage-header"><h2>${esc(Paths.stageTitle(project,s.id,s.title))}</h2><div class="purpose">${esc(s.purpose)}</div></header>
       ${previewMode?`
         <div class="stage-preview-banner">
           <div>
@@ -371,7 +371,7 @@
       </div>
 
       <div class="tab-panel ${activeTab==="work"?"":"hidden"}" id="tabWork">
-        <div class="work"><div class="stage-work-intro"><div><h3>Your current task</h3><p>Complete one part at a time. The stage outline stays visible so you know what remains.</p></div><button class="ghost small" id="workHelpBtn">Help with this stage</button></div>
+        <div class="work"><div class="stage-work-intro"><button class="ghost small" id="workHelpBtn">Help with this stage</button></div>
           ${workContent}
           ${pathCard}
           ${stageToolDrawer(s)}
@@ -590,7 +590,7 @@
       if(active==="outline")return outlineWorkspace();
       return "";
     }
-    wrap.innerHTML=`<div class="modal lit-modal"><div style="display:flex;justify-content:space-between;gap:12px;align-items:start"><div><div class="guide-kicker">Literature evidence workflow</div><h3>Literature Research Workspace</h3><p>Work through one literature task at a time. The complete route remains available from the step menu.</p></div><button class="ghost small" id="closeLit">Close</button></div>${FlowUI.labStepper(tabs,active,"lit-tab")}${Guide.labPanel("literature",active)}<div id="litContent">${content()}</div></div>`;
+    wrap.innerHTML=`<div class="modal lit-modal"><div style="display:flex;justify-content:space-between;gap:12px;align-items:start"><div><h3>Literature Research Workspace</h3><p>Work through one literature task at a time. The complete route remains available from the step menu.</p></div><button class="ghost small" id="closeLit">Close</button></div>${FlowUI.labStepper(tabs,active,"lit-tab")}${Guide.labPanel("literature",active)}<div id="litContent">${content()}</div></div>`;
     document.body.appendChild(wrap);
     const rerender=(tab=active,idx=null)=>{wrap.remove();literatureWorkspace(tab,idx)};
     $("closeLit").onclick=()=>wrap.remove();
@@ -900,7 +900,7 @@
     const wrap=document.createElement("div");wrap.className="modal-backdrop";wrap.id="methodsBackdrop";
     const tabs=[["design","1 · Design"],["vars","2 · Variables"],["rep","3 · Units & replication"],["sample","4 · Sampling"],["measure","5 · Measurement"],["ethics","6 · Ethics"],["procedure","7 · Procedure"],["data","8 · Evidence records"],["audit","9 · Audit & version"]];
     const content=()=>active==="design"?methodsDesignTab():active==="vars"?methodsVariablesTab():active==="rep"?methodsReplicationTab():active==="sample"?methodsSamplingTab():active==="measure"?methodsMeasurementTab():active==="ethics"?methodsEthicsTab():active==="procedure"?methodsProcedureTab():active==="data"?methodsDataTab():methodsAuditTab();
-    wrap.innerHTML=`<div class="modal methods-modal"><div style="display:flex;justify-content:space-between;gap:12px;align-items:start"><div><div class="guide-kicker">Study-design workflow</div><h3>Methods & Study Design Laboratory</h3><p>Work through one method decision at a time. The full method route stays available from the step menu.</p></div><button class="ghost small" id="closeMethods">Close</button></div>${FlowUI.labStepper(tabs,active,"mtab")}${Guide.labPanel("methods",active)}<div>${content()}</div></div>`;
+    wrap.innerHTML=`<div class="modal methods-modal"><div style="display:flex;justify-content:space-between;gap:12px;align-items:start"><div><h3>Methods & Study Design Laboratory</h3><p>Work through one method decision at a time. The full method route stays available from the step menu.</p></div><button class="ghost small" id="closeMethods">Close</button></div>${FlowUI.labStepper(tabs,active,"mtab")}${Guide.labPanel("methods",active)}<div>${content()}</div></div>`;
     document.body.appendChild(wrap);
     const rerender=tab=>{wrap.remove();methodsWorkspace(tab||active)};
     $("closeMethods").onclick=()=>wrap.remove();wrap.onclick=e=>{if(e.target===wrap)wrap.remove()};
