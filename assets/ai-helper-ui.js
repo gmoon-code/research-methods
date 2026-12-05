@@ -59,10 +59,10 @@ window.RMSAIHelperUI=(()=>{
     return `<article class="ai-helper-msg assistant"><div class="ai-helper-msg-head"><b>Research Chat</b>${scaffoldBadge(m)}</div><div>${textHTML(m.content)}</div>${m.questions?.length?`<div class="ai-helper-followups"><b>Questions for you</b><ul>${m.questions.map(q=>`<li>${E(q)}</li>`).join("")}</ul></div>`:""}${m.guard_note?`<div class="ai-helper-guard-note"><b>Why I did not write the answer for you</b><p>${E(m.guard_note)}</p></div>`:""}${citationsHTML(m.citations)}</article>`;
   }
   function emptyChat(){
-    const s=H.stage(p()),f=H.currentField(p());
+    
     return `<div class="ai-helper-empty"><div class="ai-helper-empty-icon">Chat</div><h3>Ask about anything in your research process</h3><p>I can explain research terms, clarify what a stage or field means, compare methods, help you understand warnings, discuss your current project decisions, and help you reason through something you are stuck on.</p>
       <div class="ai-helper-boundary"><b>I will protect your authorship.</b><span>If you ask me to make an unfinished research decision for you, I will first help you reason through it. If you already have an attempt, I can critique and help revise it.</span></div>
-      <p class="ai-helper-current"><b>Current context</b> Stage ${s.id} · ${E(H.stageTitle(p()))}${f?` · ${E(f.label)}`:""}</p></div>`;
+      </div>`;
   }
   function quickHTML(){
     return `<div class="ai-helper-quick">${H.quickPrompts(p()).map(x=>`<button type="button" data-ai-helper-prompt="${E(x.prompt)}">${E(x.label)}</button>`).join("")}</div>`;
@@ -77,12 +77,12 @@ window.RMSAIHelperUI=(()=>{
     floatingButton();const el=panel(),st=status(),msgs=p().aiHelper?.messages||[];
     id("aiHelperLauncher")?.setAttribute("aria-expanded",open?"true":"false");
     el.hidden=!open;if(!open)return;
-    el.innerHTML=`<div class="ai-helper-head"><div><div class="ai-helper-kicker">Always available research chat</div><h2 id="aiHelperTitle">Research Chat</h2></div><div class="ai-helper-head-actions"><span class="ai-helper-status ${st.kind}">${E(st.label)}</span><button type="button" class="ghost small" id="closeAIHelper" aria-label="Close Research Chat">Close</button></div></div>
-      <div class="ai-helper-context-row"><label><input type="checkbox" id="aiHelperUseContext" ${p().aiHelper.includeProjectContext!==false?"checked":""}> Use my current project context</label><span>Stage ${H.stage(p()).id} · ${E(H.stageTitle(p()))}</span></div>
+    el.innerHTML=`<div class="ai-helper-head"><div><h2 id="aiHelperTitle">Research Chat</h2></div><div class="ai-helper-head-actions"><button type="button" class="ghost small" id="closeAIHelper" aria-label="Close Research Chat">Close</button></div></div>
+      <div class="ai-helper-context-row"><label><input type="checkbox" id="aiHelperUseContext" ${p().aiHelper.includeProjectContext!==false?"checked":""}> Use my current project context</label></div>
       <div class="ai-helper-privacy-note"><b>Privacy</b><span>Your question and recent Research Chat messages go to the secure class Chat service. Relevant project responses are included only while <b>Use my current project context</b> is on. Raw datasets and obvious identifying fields are excluded before sending.</span></div>
       ${st.kind==="offline"||st.kind==="blocked"?`<div class="ai-helper-connect ${st.kind}"><b>${E(st.label)}</b><p>${E(st.detail)}</p>${st.kind==="offline"&&!!window.RMSTeacherSession?.isActive?.()?'<button type="button" class="secondary small" id="openAIHelperSettings">Open Chat settings</button>':""}</div>`:""}
-      ${st.kind==="needs-code"?`<div class="ai-helper-connect needs-code"><b>${E(st.label)}</b><p>${E(st.detail)}</p><label class="ai-helper-code-label"><span>Class Chat code</span><input id="aiHelperAccessCode" type="password" autocomplete="off" maxlength="256" placeholder="Enter class code"></label><button type="button" class="secondary small" id="connectAIHelper">Connect Research Chat</button></div>`:""}
-      ${st.kind==="ready"?`<div class="ai-helper-connect ready"><b>${E(st.label)}</b><p>${E(st.detail)}</p></div>`:""}
+      ${st.kind==="needs-code"?`<div class="ai-helper-connect needs-code"><p>${E(st.detail)}</p><label class="ai-helper-code-label"><span>Class Chat code</span><input id="aiHelperAccessCode" type="password" autocomplete="off" maxlength="256" placeholder="Enter class code"></label><button type="button" class="secondary small" id="connectAIHelper">Connect Research Chat</button></div>`:""}
+      
       ${quickHTML()}
       <div class="ai-helper-conversation" id="aiHelperConversation" aria-live="polite">${msgs.length?msgs.map(messageHTML).join(""):emptyChat()}${busy?'<article class="ai-helper-msg assistant thinking"><b>Research Chat</b><p>Thinking through your question…</p></article>':""}</div>
       <form class="ai-helper-compose" id="aiHelperForm"><label for="aiHelperInput" class="sr-only">Research Chat a question</label><textarea id="aiHelperInput" rows="3" placeholder="Ask a question, paste a confusing sentence, or say what you are stuck on…" ${busy||!st.canAsk?"disabled":""}></textarea><div class="ai-helper-compose-bottom"><span>Do not enter student names or unnecessary private information.</span><div><button type="button" class="ghost small" id="clearAIHelper" ${msgs.length?"":"disabled"}>Clear chat</button><button type="submit" class="primary" ${busy||!st.canAsk?"disabled":""}>${busy?"Waiting…":"Ask"}</button></div></div></form>`;
