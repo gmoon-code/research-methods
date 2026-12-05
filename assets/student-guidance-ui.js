@@ -16,7 +16,7 @@ window.RMSGuidanceUI=(()=>{
    const g=G.stages[Number(stageId)];if(!g)return"";
    if(compact)return `<div class="stage-help-compact"><strong>Not sure what to do?</strong><span>${E(g.plain)}</span><button class="ghost small" data-open-student-guide="${stageId}">Open step-by-step guide</button></div>`;
    return `<div class="stage-guide">
-     <div class="guide-kicker">Student guide · Stage ${stageId}</div><h3>${E(g.title)}</h3><p class="guide-plain">${E(g.plain)}</p>
+     <h3>${E(g.title)}</h3><p class="guide-plain">${E(g.plain)}</p>
      <h4>How to do this stage</h4><ol class="guide-steps">${g.steps.map(x=>`<li>${E(x)}</li>`).join("")}</ol>
      ${g.walkthrough?`<details class="guide-walkthrough" open><summary>See how a first-time researcher could think through this</summary><div class="walk-situation"><b>Situation</b><p>${E(g.walkthrough.situation)}</p></div><div class="walk-thinking"><b>Reasoning</b><ol>${g.walkthrough.thinking.map(x=>`<li>${E(x)}</li>`).join("")}</ol></div><div class="walk-draft"><b>Possible draft after that reasoning</b><p>${E(g.walkthrough.draft)}</p></div><div class="example-boundary">Follow the reasoning process, then use your own project's records and wording. Examples do not establish findings.</div></details>`:""}
      <div class="guide-strong"><strong>What a strong response looks like</strong><p>${E(g.strong)}</p></div>
