@@ -82,7 +82,7 @@ window.RMSStudentFlowUI = (() => {
               aria-expanded="${expanded}"
             >
               <div>
-                <b>${E(F.phaseLabel(ph.id))}</b>
+                <b>${E(F.phaseLabel(ph.id).replace(/^Phase\s+\d+\s*·\s*/i,""))}</b>
                 <span>
                   ${ps.done}/${ps.total}
                   ${ps.review ? ` · ${ps.review} needs review` : ""}
@@ -248,10 +248,6 @@ window.RMSStudentFlowUI = (() => {
 
         <div class="journey-head">
           <div>
-            <div class="guide-kicker">
-              Preview · Stage ${stageId} of 18
-            </div>
-
             <h3>
               ${E(
                 Paths.stageTitle(
@@ -355,10 +351,6 @@ window.RMSStudentFlowUI = (() => {
 
         <div class="journey-head">
           <div>
-            <div class="guide-kicker">
-              Your complete research route
-            </div>
-
             <h3>My Research Route</h3>
 
             <p>
@@ -527,10 +519,7 @@ window.RMSStudentFlowUI = (() => {
           <div>
             <h3>Project options</h3>
 
-            <p>
-              Secondary actions live here so
-              the main workspace stays focused.
-            </p>
+            
           </div>
 
           <button
@@ -550,11 +539,7 @@ window.RMSStudentFlowUI = (() => {
           >
             <b>Download Word notebook</b>
 
-            <span>
-              Download your current research
-              notebook as a Microsoft
-              Word-compatible .doc file.
-            </span>
+            
           </button>
 
           <button
@@ -576,10 +561,7 @@ window.RMSStudentFlowUI = (() => {
           >
             <b>Open My Research Snapshot</b>
 
-            <span>
-              See your accumulated work in
-              one organized view.
-            </span>
+            
           </button>
 
           <button
@@ -788,10 +770,6 @@ window.RMSStudentFlowUI = (() => {
       <div
         class="modal student-onboarding"
       >
-        <div class="guide-kicker">
-          Before you start
-        </div>
-
         <h3>
           Your research work stays
           organized as you go
@@ -823,6 +801,7 @@ window.RMSStudentFlowUI = (() => {
               before switching devices.
             </span>
           </div>
+          <div><b>Teacher review before data collection</b><span>Projects involving people, sensitive information, or potentially unsafe procedures require teacher review before data collection.</span></div>
 
           <div>
             <b>
