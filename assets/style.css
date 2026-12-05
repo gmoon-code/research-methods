@@ -723,3 +723,11 @@ body.teacher-mode .brand:after{content:" · Teacher mode";font-size:11px;font-we
     max-width:calc(100vw - 24px);
   }
 }
+
+/* Student workspace: remove redundant decorative headings and repeated metadata.
+   Keep instructional headings, form labels, navigation, warnings and status controls. */
+.guide-kicker,.ai-helper-kicker,.rightbar-kicker,.stage-meta,.subbrand,.eyebrow{display:none!important}
+.stage-header>h2{margin-top:0}
+.stage-work-intro{justify-content:flex-end}
+.more-menu-modal .journey-head>div>p{display:none}
+.route-step[data-route-state="current"] .route-step-main>small,.route-step[data-route-state="done"] .route-step-main>small,.route-step[data-route-state="future"] .route-step-main>small{display:none}
