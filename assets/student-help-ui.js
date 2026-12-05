@@ -13,7 +13,7 @@ window.RMSStudentHelpUI=(()=>{
 
   function openField(key,mode="help"){
     const info=fieldInfo(key),h=G.fields?.[key],r=R.fields?.[key],wrap=document.createElement("div");wrap.className="modal-backdrop";wrap.id="unifiedHelpBackdrop";
-    wrap.innerHTML=`<div class="modal unified-help-modal"><div class="journey-head"><div><div class="guide-kicker">Help for this field</div><h3>${E(info.label)}</h3></div><button class="ghost small" id="closeUnifiedHelp">Close</button></div>
+    wrap.innerHTML=`<div class="modal unified-help-modal"><div class="journey-head"><div><h3>${E(info.label)}</h3></div><button class="ghost small" id="closeUnifiedHelp">Close</button></div>
       ${h?`<section class="help-block"><h4>What is this asking me to do?</h4><p>${E(h.meaning)}</p><p><b>What to write</b> ${E(h.write)}</p></section>`:""}
       ${r?`<section class="help-block ${mode==="example"?"emphasis":""}"><h4>What should a response look like?</h4><p><b>Typical response</b> ${E(r.expected_shape)} · ${E(r.typical_length)}</p><div class="help-example weak"><b>Too vague</b><p>${E(r.too_vague)}</p></div><div class="help-example strong"><b>Illustrative working response</b><p>${E(r.good_working_response)}</p><small>Use the reasoning and level of detail as a guide. Check any factual statements against your own sources or observations before using them.</small></div>${r.detailed_response?`<details><summary>See a more detailed model</summary><p>${E(r.detailed_response)}</p></details>`:""}</section>`:""}
       ${h?.questions?.length?`<section class="help-block"><h4>Questions to ask yourself</h4><ul>${h.questions.map(q=>`<li>${E(q)}</li>`).join("")}</ul></section>`:""}
@@ -31,7 +31,7 @@ window.RMSStudentHelpUI=(()=>{
 
   function openGlobal(){
     const p=ctx.project,stage=Number(ctx.currentStage?.()||p.currentStage||1),s=C.stages.find(x=>x.id===stage),t=F.transitionFor(stage),wrap=document.createElement("div");wrap.className="modal-backdrop";wrap.id="unifiedHelpBackdrop";
-    wrap.innerHTML=`<div class="modal unified-help-modal"><div class="journey-head"><div><div class="guide-kicker">Help without leaving your place</div><h3>Help with Stage ${stage}</h3><p>${E(s.title)}</p></div><button class="ghost small" id="closeUnifiedHelp">Close</button></div>
+    wrap.innerHTML=`<div class="modal unified-help-modal"><div class="journey-head"><div><h3>Help with Stage ${stage}</h3></div><button class="ghost small" id="closeUnifiedHelp">Close</button></div>
       <section class="help-block"><h4>What should I be doing right now?</h4><p>${E(t.now)}</p><p><b>What happens next</b> ${E(t.next)}</p></section>
       <div class="help-choice-grid">
         <button id="openGuideFromHelp"><b>Explain this stage</b><span>Read the stage guide in beginner-friendly language.</span></button>
